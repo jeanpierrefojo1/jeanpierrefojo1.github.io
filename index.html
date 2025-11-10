@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor ❤️</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            text-align: center;
+            animation: aparecer 1.5s ease-out;
+        }
+        .corazon {
+            color: red;
+            font-size: 50px;
+            animation: latido 1s infinite;
+        }
+        h1 {
+            color: #ff4b6e;
+            margin-bottom: 1rem;
+        }
+        p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .foto {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 1rem auto;
+            border: 5px solid #ff4b6e;
+            object-fit: cover;
+        }
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        @keyframes aparecer {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .galeria img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        .galeria img:hover {
+            transform: scale(1.1);
+        }
+        .formulario-reaccion {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .formulario-reaccion h2 {
+            color: #ff4b6e;
+            margin-bottom: 1.5rem;
+        }
+        .campo-mensaje {
+            width: 100%;
+            min-height: 150px;
+            padding: 1rem;
+            border: 2px solid #ffd1dc;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-family: 'Arial', sans-serif;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+        .campo-mensaje:focus {
+            outline: none;
+            border-color: #ff4b6e;
+        }
+        .boton-enviar {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .boton-enviar:hover {
+            transform: scale(1.05);
+            background: #ff3355;
+        }
+        .mensaje-enviado {
+            display: none;
+            color: #28a745;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="corazon">❤️</div>
+        <h1>Para el amor de mi vida</h1>
+        <div class="imagen-container">
+            <img class="foto" src="https://i.imgur.com/W0WOTSV.jpeg" alt="Nosotros" onclick="mostrarSorpresa()">
+            <div id="overlay" class="overlay"></div>
+            <div id="mensaje-sorpresa" class="mensaje-oculto">
+                ¡Click aquí! eeeeh aun no estamos haciendo trabajos con planes de casamiento 💍 
+            </div>
+        </div>
+        <p>Cada día que paso contigo es un regalo.</p>
+        
+        <!-- Modal para la imagen -->
+        <div id="modal" class="modal">
+            <span class="cerrar-modal">&times;</span>
+            <img class="modal-contenido" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b" alt="Montaña nevada">
+        </div>
+        
+        <style>
+        .imagen-container {
+            position: relative;
+            display: inline-block;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 99;
+        }
+        .overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .mensaje-oculto {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background-color: #ff4b6e;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            font-size: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+            cursor: pointer;
+        }
+        .mensaje-oculto:hover {
+            background-color: #ff3355;
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .mensaje-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+            animation: pulso 1.5s infinite;
+        }
+        @keyframes pulso {
+            0% { box-shadow: 0 0 0 0 rgba(255, 75, 110, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 75, 110, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 75, 110, 0); }
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+        .modal-contenido {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90vh;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 10px;
+        }
+        .cerrar-modal {
+            position: absolute;
+            right: 25px;
+            top: 15px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        </style>
+        
+        <script>
+        function mostrarSorpresa() {
+            const mensaje = document.getElementById('mensaje-sorpresa');
+            const overlay = document.getElementById('overlay');
+            
+            mensaje.classList.add('mensaje-visible');
+            overlay.classList.add('visible');
+            
+            setTimeout(() => {
+                mensaje.classList.remove('mensaje-visible');
+                overlay.classList.remove('visible');
+            }, 3000);
+        }
+        
+        const modal = document.getElementById('modal');
+        const mensajeSorpresa = document.getElementById('mensaje-sorpresa');
+        
+        mensajeSorpresa.addEventListener('click', () => {
+            modal.style.display = "block";
+        });
+        
+        document.querySelector('.cerrar-modal').addEventListener('click', () => {
+            modal.style.display = "none";
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target == modal) {
+                modal.style.display = "none";
+            }
+        });
+        </script>
+        <p>Eres la persona más especial en mi vida y quiero que sepas cuánto te amo.</p>
+        <p>Contigo, cada momento es mágico y cada sonrisa es un tesoro.</p>
+        <div class="galeria">
+            <!-- Momentos especiales -->
+            <a href="/primer%20momento.html"><img src="https://i.imgur.com/DURsWge.jpeg" alt="Momento especial 1"></a>
+            <a href="/segundo%20momento.html"><img src="https://i.imgur.com/4TSEc0X.jpeg" alt="Momento especial 2"></a>
+            <a href="/tercer%20momento.html"><img src="https://i.imgur.com/EwCz8aJ.jpeg" alt="Momento especial 3"></a>
+        </div>
+
+        <div class="formulario-reaccion">
+            <h2>💌 Déjame tu mensaje</h2>
+            <form id="formReaccion" action="https://formsubmit.co/jeanpierrecordoba19@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="Nueva reacción a tu sorpresa romántica">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="thanks.html">
+                <textarea class="campo-mensaje" name="mensaje" placeholder="Escribe aquí tu reacción a esta sorpresa..." required></textarea>
+                <button type="submit" class="boton-enviar">Enviar mensaje 💕</button>
+            </form>
+            <div id="mensajeEnviado" class="mensaje-enviado">
+                ¡Mensaje enviado con éxito! 💖
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('formReaccion').addEventListener('submit', function(e) {
+            // Mostrar mensaje de éxito
+            setTimeout(() => {
+                document.getElementById('mensajeEnviado').style.display = 'block';
+            }, 1000);
+            
+            // Mostrar mensaje de éxito
+            document.getElementById('mensajeEnviado').style.display = 'block';
+            
+            // Limpiar el formulario
+            document.getElementById('mensaje').value = '';
+            
+            // Ocultar el mensaje después de 3 segundos
+            setTimeout(() => {
+                document.getElementById('mensajeEnviado').style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

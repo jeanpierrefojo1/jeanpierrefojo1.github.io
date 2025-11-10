@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Segundo Momento ❤️</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            text-align: center;
+            animation: aparecer 1.5s ease-out;
+        }
+        .imagen-momento {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #ff4b6e;
+            margin-bottom: 1rem;
+        }
+        p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .volver {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #ff4b6e;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .volver:hover {
+            transform: scale(1.05);
+            background: #ff3355;
+        }
+        .corazon-flotante {
+            position: fixed;
+            font-size: 35px;
+            user-select: none;
+            cursor: pointer;
+            animation: flotar 6s linear infinite;
+            z-index: 1000;
+        }
+        .te-amo {
+            position: fixed;
+            font-size: 25px;
+            color: #ff4b6e;
+            pointer-events: none;
+            animation: desvanecer 2s forwards;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-weight: bold;
+        }
+        @keyframes desvanecer {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0;
+            }
+            20% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -100%) scale(1);
+                opacity: 0;
+            }
+        }
+        @keyframes flotar {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+        @keyframes aparecer {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon-flotante');
+            corazon.innerHTML = '❤️';
+            corazon.style.left = Math.random() * 100 + 'vw';
+            corazon.style.animationDuration = Math.random() * 3 + 3 + 's';
+            corazon.style.opacity = Math.random();
+            
+            corazon.addEventListener('click', function(e) {
+                const teAmo = document.createElement('div');
+                teAmo.classList.add('te-amo');
+                teAmo.innerHTML = '¡Te Amo! ❤️';
+                teAmo.style.left = e.clientX + 'px';
+                teAmo.style.top = e.clientY + 'px';
+                document.body.appendChild(teAmo);
+                
+                setTimeout(() => {
+                    teAmo.remove();
+                }, 2000);
+            });
+            
+            document.body.appendChild(corazon);
+            
+            setTimeout(() => {
+                corazon.remove();
+            }, 6000);
+        }
+
+        // Crear corazones cada cierto tiempo
+        setInterval(crearCorazon, 300);
+    </script>
+    <div class="container">
+        <h1>Nuestro Segundo Momento Juntos</h1>
+        <img class="imagen-momento" src="https://i.imgur.com/4TSEc0X.jpeg" alt="Nuestro segundo momento">
+        <p>la cosa con esta imagen, es que conoci a tu familia y me encanto pues fue un momento muy bonito y hermoso, ese dia la pasamos bien y nos divertimos mucho. me encanto pasar tu cumplaños contigo. te amo</p>
+        <a href="/" class="volver">Volver a la página principal</a>
+    </div>
+</body>
+</html>
